@@ -3,7 +3,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -g
 AR = ar -rcs
 
-SRC =
+SRC = ft_printf.c
 
 OBJ = $(SRC:.c=.o)
 
