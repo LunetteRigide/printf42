@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include <stdio.h>
 
 int	ft_printf(const char *format, ...)
 {
@@ -27,21 +26,17 @@ int	ft_printf(const char *format, ...)
 		if (format[i] != '%')
 		{
 			count++;
-			ft_print_char(format[i]);
+			ft_putchar(format[i]);
 		}
 		else
 		{
-			ft_conversion(format[i + 1], &argc);
+			if (format[i + 1] == '\0')
+				break ;
+			count = count + ft_conversion(format[i + 1], &argc);
 			i++;
-			count++;
 		}
 		i++;
 	}
 	va_end(argc);
 	return (count);
-}
-
-int	main(void)
-{
-	ft_printf("%s\n", NULL);
 }

@@ -17,7 +17,13 @@
 # include <unistd.h>
 # include <stdarg.h>
 
-int	ft_print_char(int c);
+int	ft_putchar(int c);
+int	ft_putstr(char *str);
+int	ft_putunbr(unsigned int nb);
+int	ft_puthex(unsigned int nb, char *hex);
+int	ft_putadr(unsigned long nb, char *hex, int pre);
+int	ft_putnbr(int nb);
+
 int	ft_conversion(char c, va_list *args);
 
 int	ft_printf(const char *format, ...);
