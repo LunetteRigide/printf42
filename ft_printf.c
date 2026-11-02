@@ -40,3 +40,8 @@ int	ft_printf(const char *format, ...)
 	va_end(argc);
 	return (count);
 }
+
+int	main(void)
+{
+	ft_printf("%s\n", NULL);
+}
