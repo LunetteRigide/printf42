@@ -3,7 +3,8 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -g
 AR = ar -rcs
 
-SRC = ft_printf.c
+SRC = ft_printf.c \
+	  ft_convertion.c \
 
 OBJ = $(SRC:.c=.o)
 

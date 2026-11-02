@@ -17,6 +17,9 @@
 # include <unistd.h>
 # include <stdarg.h>
 
+int	ft_print_char(int c);
+int	ft_conversion(char c, va_list *args);
+
 int	ft_printf(const char *format, ...);
 
 #endif

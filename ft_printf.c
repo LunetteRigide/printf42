@@ -11,24 +11,17 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
-static int	ft_print_char(int c)
-{
-	unsigned char	tmp;
-
-	tmp = c;
-	return (write(1, &tmp, 1));
-}
+#include <stdio.h>
 
 int	ft_printf(const char *format, ...)
 {
 	int		i;
 	int		count;
-	va_list	argc_c;
+	va_list	argc;
 
 	i = 0;
 	count = 0;
-	va_start(argc_c, format);
+	va_start(argc, format);
 	while (format[i] != '\0')
 	{
 		if (format[i] != '%')
@@ -38,24 +31,12 @@ int	ft_printf(const char *format, ...)
 		}
 		else
 		{
-			if (format[i + 1] == 'c')
-			{
-				ft_print_char(va_arg(argc_c, int));
-				count++;
-				i++;
-			}
+			ft_conversion(format[i + 1], &argc);
+			i++;
+			count++;
 		}
 		i++;
 	}
-	va_end(argc_c);
+	va_end(argc);
 	return (count);
-}
-
-#include <stdio.h>
-
-int	main(void)
-{
-	int	a;
-
-	a = ft_printf("%c\n", 'a');
 }
